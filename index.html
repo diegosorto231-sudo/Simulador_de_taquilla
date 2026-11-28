@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineOriente - Taquilla</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header>
+    <h1>CineOriente - Sistema de Taquilla</h1>
+    <div id="indicadores" class="indicadores">
+      <div class="card-indicador">
+        <span>Entradas Vigentes Vendidas</span>
+        <strong id="ind-entradas">0</strong>
+      </div>
+      <div class="card-indicador">
+        <span>Recaudación Vigente</span>
+        <strong id="ind-recaudacion">$0.00</strong>
+      </div>
+    </div>
+  </header>
+
+  <div id="area-mensajes" class="mensaje info" role="status">Cargando cartelera...</div>
+
+  <main class="grid-principal">
+    <!-- Panel Izquierdo: Catálogo y Filtros -->
+    <section class="panel">
+      <h2>Cartelera de Funciones</h2>
+      <div class="filtros">
+        <input type="text" id="buscar-pelicula" placeholder="Buscar película..." disabled />
+        <select id="filtro-cupos" disabled>
+          <option value="TODAS">Todas</option>
+          <option value="CON_CUPOS">Con cupos</option>
+          <option value="AGOTADAS">Agotadas</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Película</th>
+            <th>Horario</th>
+            <th>Precio</th>
+            <th>Cupos</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-funciones"></tbody>
+      </table>
+    </section>
+
+    <!-- Panel Derecho: Venta, Cancelación e Historial -->
+    <section class="panel">
+      <h2>Registrar Venta</h2>
+      <form id="form-venta">
+        <label for="select-funcion">Función seleccionada:</label>
+        <select id="select-funcion" disabled></select>
+
+        <p id="detalle-seleccion" class="detalle">Seleccione una función para ver precio y cupos.</p>
+
+        <label for="input-cantidad">Cantidad de entradas:</label>
+        <input
+          type="number"
+          id="input-cantidad"
+          min="1"
+          step="1"
+          placeholder="Ej. 2"
+          onkeydown="if(event.key === '-' || event.key === 'e' || event.key === 'E') event.preventDefault();"
+          disabled
+        />
+
+        <button type="submit" id="btn-vender" disabled>Confirmar Venta</button>
+      </form>
+
+      <hr />
+
+      <h2>Cancelar Venta por ID</h2>
+      <form id="form-cancelar" class="inline-form">
+        <input
+          type="number"
+          id="input-cancelar-id"
+          min="1"
+          step="1"
+          placeholder="ID de venta"
+          onkeydown="if(event.key === '-' || event.key === 'e' || event.key === 'E') event.preventDefault();"
+          disabled
+        />
+        <button type="submit" id="btn-cancelar-id" class="btn-danger" disabled>Cancelar Venta</button>
+      </form>
+
+      <hr />
+
+      <div class="header-historial">
+        <h2>Historial de Ventas</h2>
+        <select id="filtro-ventas" disabled>
+          <option value="TODAS">Todas</option>
+          <option value="VIGENTE">Vigentes</option>
+          <option value="CANCELADA">Canceladas</option>
+        </select>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Película</th>
+            <th>Cant.</th>
+            <th>Total</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-ventas"></tbody>
+      </table>
+    </section>
+  </main>
+  
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

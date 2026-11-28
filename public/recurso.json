@@ -1,0 +1,44 @@
+[
+  {
+    "id": "FUN-01",
+    "pelicula": "El Origen del Tiempo",
+    "horario": "14:30",
+    "precio": 5.5,
+    "cuposDisponibles": 40
+  },
+  {
+    "id": "FUN-02",
+    "pelicula": "Sombras en Oriente",
+    "horario": "16:45",
+    "precio": 6.0,
+    "cuposDisponibles": 35
+  },
+  {
+    "id": "FUN-03",
+    "pelicula": "Viaje Estelar IV",
+    "horario": "19:00",
+    "precio": 7.5,
+    "cuposDisponibles": 25
+  },
+  {
+    "id": "FUN-04",
+    "pelicula": "La Última Promesa",
+    "horario": "20:30",
+    "precio": 5.0,
+    "cuposDisponibles": 0
+  },
+  {
+    "id": "FUN-05",
+    "pelicula": "Risas de Medianoche",
+    "horario": "21:15",
+    "precio": 4.75,
+    "cuposDisponibles": 50
+  },
+  {
+    "id": "FUN-06",
+    "pelicula": "Horizonte Rojo",
+    "horario": "22:00",
+    "precio": 6.5,
+    "cuposDisponibles": 18
+  }
+]
